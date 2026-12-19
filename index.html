@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find something delicious to cook with the ingredients you already have.">
+  <meta name="theme-color" content="#f4efe5">
+  <title>Recipe Box — Find recipes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="firebase.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#find" aria-label="Recipe Box home">Recipe Box</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#find" id="nav-find" class="nav-link">Find recipes</a>
+        <button id="random-button" class="nav-link" type="button">Random</button>
+        <a href="#favourites" id="nav-favourites" class="nav-link">Favourites <span id="favourite-count" class="nav-count" hidden>0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell main-shell" tabindex="-1">
+    <section id="find-view" aria-labelledby="find-title">
+      <div class="search-section">
+        <h1 id="find-title">What's in your fridge?</h1>
+        <p class="subtitle">Add ingredients and we'll find recipes you can make right now.</p>
+        <form id="ingredient-form" class="ingredient-form" aria-label="Add ingredients">
+          <div class="ingredient-entry">
+            <span class="entry-label">Ingredients</span>
+            <div id="selected-ingredients" class="selected-ingredients" aria-label="Selected ingredients"></div>
+            <label class="visually-hidden" for="ingredient-input">Enter an ingredient</label>
+            <input id="ingredient-input" type="text" placeholder="e.g. eggs, tomato, rice" list="ingredient-options" autocomplete="off" maxlength="80">
+            <datalist id="ingredient-options"></datalist>
+            <button class="search-button" type="submit" aria-label="Add ingredient" title="Add ingredient">
+              <span class="search-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p id="ingredient-feedback" class="visually-hidden" aria-live="polite"></p>
+        </form>
+        <div class="quick-row">
+          <span class="quick-label">Quick add:</span>
+          <div id="quick-add" class="quick-add"></div>
+          <button id="clear-ingredients" class="text-button clear-button" hidden type="button">Clear all</button>
+        </div>
+      </div>
+
+      <div class="results-heading">
+        <h2 id="results-count" aria-live="polite">Loading recipes…</h2>
+        <div class="results-actions">
+          <label for="recipe-sort" class="visually-hidden">Sort recipes</label>
+          <select id="recipe-sort" class="sort-select" aria-label="Sort recipes">
+            <option value="match">Best match</option>
+            <option value="time">Quickest first</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div id="home-status" class="status-region" role="status" aria-live="polite"></div>
+      <div id="recipe-grid" class="recipe-grid"></div>
+      <div id="home-pagination" class="pagination" hidden>
+        <button id="load-more" class="button button-primary" type="button">Load more recipes</button>
+        <p id="shown-count" class="small-note"></p>
+      </div>
+      <div id="few-results-action" class="few-results-action" hidden>
+        <button id="explore-more" class="button button-primary" type="button">Explore more</button>
+      </div>
+    </section>
+
+    <section id="detail-view" class="detail-view" hidden aria-labelledby="detail-title">
+      <a id="back-link" class="back-link" href="#find">← Back to results</a>
+      <div id="recipe-detail"></div>
+    </section>
+
+    <section id="favourites-view" hidden aria-labelledby="favourites-title">
+      <div class="saved-intro">
+        <h1 id="favourites-title">Your Favourites</h1>
+        <p class="subtitle">Keep your favourite recipes in one place.</p>
+        <form id="saved-search-form" class="saved-search-form" aria-label="Search favourite recipes by ingredient">
+          <label for="saved-search" class="visually-hidden">Search using ingredients</label>
+          <div class="ingredient-entry saved-entry">
+            <input id="saved-search" type="search" placeholder="Search using ingredients" autocomplete="off" maxlength="80">
+            <button class="search-button" type="submit" aria-label="Search favourites">
+              <span class="search-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="results-heading">
+        <h2 id="saved-count" aria-live="polite">0 saved recipes</h2>
+      </div>
+      <div id="saved-status" class="status-region" role="status" aria-live="polite"></div>
+      <div id="saved-grid" class="recipe-grid"></div>
+      <div id="saved-pagination" class="pagination" hidden>
+        <button id="load-more-saved" class="button button-primary" type="button">Load more recipes</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>Recipe Box</span>
+      <span id="data-source" class="source-status">Loading recipes…</span>
+      <span>Cook with what you have.</span>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript">Recipe Box needs JavaScript to find and display recipes. Please enable JavaScript.</div></noscript>
+</body>
+</html>
